@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siene Santos - Desenvolvedora Back-end</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --preto: #181124; 
+    --roxo: #9D75CB;  
+    --roxo-md: #BFA8D9;
+    --roxo-lt: #EFEAF5;
+    --roxo-xlt: #F9F7FB;
+    --rosa: #D9849B;  
+    --rosa-lt: #F2D5DD;
+    --branco: #FDFBFD; 
+    --cinza: #A09AAB;
+    --cinza-lt: #2B2236;
+    --borda: rgba(191, 168, 217, 0.15);
+    --borda-roxo: rgba(217, 132, 155, 0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--preto);
+    background-image: 
+        radial-gradient(circle at 15% 100px, rgba(217, 132, 155, 0.08), transparent 30%),
+        radial-gradient(circle at 85% 40%, rgba(157, 117, 203, 0.08), transparent 35%);
+    background-attachment: fixed;
+    color: var(--branco);
+    line-height: 1.6;
+}
+
+nav {
+    padding: 0 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    background: rgba(24, 17, 36, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+}
+.logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--branco);
+    letter-spacing: -0.3px;
+}
+.logo span { color: var(--roxo-md); }
+nav .links { display: flex; gap: 28px; }
+nav a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(253, 251, 253, 0.45);
+    transition: color 0.2s;
+}
+nav a:hover { color: var(--roxo-md); }
+
+.hero {
+    padding: 100px 2.5rem 90px;
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+}
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(217, 132, 155, 0.1);
+    border: 1px solid rgba(217, 132, 155, 0.3);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--rosa);
+    margin-bottom: 28px;
+}
+.hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rosa);
+}
+.hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--branco);
+    margin-bottom: 24px;
+}
+.hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--roxo-md), var(--rosa));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero .bio {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(253, 251, 253, 0.55);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+.hero-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-roxo {
+    background: linear-gradient(135deg, #9D75CB 0%, #B685B2 100%);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.btn-roxo:hover { 
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+.btn-ghost {
+    background: transparent;
+    color: rgba(253, 251, 253, 0.6);
+    border: 1px solid var(--borda);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--roxo-md); color: var(--roxo-md); }
+
+.chips {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-top: 48px;
+}
+.chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: rgba(253, 251, 253, 0.6);
+}
+.chip.destaque {
+    background: rgba(157, 117, 203, 0.15);
+    border-color: rgba(157, 117, 203, 0.3);
+    color: var(--roxo-md);
+    font-weight: 500;
+}
+
+.divisor {
+    height: 1px;
+    background: var(--borda);
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 2.5rem;
+}
+.label-secao {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--roxo-md);
+    margin-bottom: 8px;
+}
+.titulo-secao {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--branco);
+    letter-spacing: -0.5px;
+    margin-bottom: 32px;
+}
+
+.projetos-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.card-projeto {
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.02);
+}
+.card-topo {
+    padding: 32px 32px 28px;
+    background: linear-gradient(135deg, rgba(157, 117, 203, 0.15) 0%, rgba(217, 132, 155, 0.05) 100%);
+    border-bottom: 1px solid var(--borda);
+    position: relative;
+}
+.card-topo.alt {
+    background: linear-gradient(135deg, rgba(217, 132, 155, 0.1) 0%, rgba(157, 117, 203, 0.05) 100%);
+}
+.projeto-tag {
+    display: inline-block;
+    background: rgba(217, 132, 155, 0.15);
+    border: 1px solid rgba(217, 132, 155, 0.3);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--rosa);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+.projeto-tag.alt {
+    background: rgba(157, 117, 203, 0.15);
+    border-color: rgba(157, 117, 203, 0.3);
+    color: var(--roxo-md);
+}
+.card-topo h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: white;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+.card-topo p {
+    font-size: 14px;
+    color: rgba(253, 251, 253, 0.7);
+    line-height: 1.6;
+    max-width: 520px;
+}
+.card-corpo { padding: 28px 32px; }
+.card-desc {
+    font-size: 14px;
+    color: rgba(253, 251, 253, 0.6);
+    line-height: 1.75;
+    margin-bottom: 24px;
+}
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.feature {
+    background: rgba(157, 117, 203, 0.05);
+    border: 1px solid rgba(157, 117, 203, 0.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+.feature .f-n { font-size: 12px; font-weight: 600; color: var(--roxo-md); margin-bottom: 2px; }
+.feature .f-d { font-size: 11px; color: rgba(253, 251, 253, 0.45); }
+.stack { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+.stack-tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(253, 251, 253, 0.6);
+}
+.card-rodape {
+    border-top: 1px solid var(--borda);
+    padding: 16px 32px;
+    display: flex; gap: 10px;
+}
+.btn-mini {
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(157, 117, 203, 0.3);
+    color: var(--roxo-md);
+    background: rgba(157, 117, 203, 0.08);
+    transition: background 0.2s;
+}
+.btn-mini:hover { background: rgba(157, 117, 203, 0.2); }
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+.skill-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 20px 20px;
+    transition: border-color 0.2s, background 0.2s;
+}
+.skill-card:hover { 
+    border-color: rgba(217, 132, 155, 0.4); 
+    background: rgba(255, 255, 255, 0.04);
+}
+.skill-card h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(253, 251, 253, 0.4);
+    margin-bottom: 12px;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: rgba(253, 251, 253, 0.7);
+}
+.pill.roxo {
+    background: rgba(157, 117, 203, 0.15);
+    border-color: rgba(157, 117, 203, 0.25);
+    color: var(--roxo-md);
+    font-weight: 500;
+}
+
+.dif-grid { display: flex; flex-direction: column; gap: 10px; }
+.dif {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+.dif-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: rgba(217, 132, 155, 0.6);
+    line-height: 1;
+    min-width: 28px;
+    padding-top: 2px;
+}
+.dif p { font-size: 14px; color: rgba(253, 251, 253, 0.65); line-height: 1.6; }
+
+.contato-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+}
+.contato-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.2s, background 0.2s;
+}
+.contato-card:hover { 
+    border-color: rgba(217, 132, 155, 0.4); 
+    background: rgba(255, 255, 255, 0.04);
+}
+.ico {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: rgba(157, 117, 203, 0.15);
+    border: 1px solid rgba(157, 117, 203, 0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+.c-label { font-size: 11px; color: rgba(253, 251, 253, 0.4); margin-bottom: 2px; }
+.c-val { font-size: 13px; font-weight: 500; color: rgba(253, 251, 253, 0.85); }
+
+footer {
+    text-align: center;
+    padding: 32px 2rem;
+    font-size: 12px;
+    color: rgba(253, 251, 253, 0.3);
+    border-top: 1px solid var(--borda);
+}
+</style>
+</head>
+<body>
+
+<nav>
+<span class="logo">Siene Santos<span>.</span></span>
+<div class="links">
+    <a href="#projetos">Projetos</a>
+    <a href="#skills">Skills</a>
+    <a href="#contato">Contato</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="hero-tag">Disponível para oportunidades · 2026</div>
+<h1>Desenvolvedora<br>Back-end &<br><em>Tecnologia Inclusiva</em>.</h1>
+<p class="bio">
+    Estudante de TADS no IFMT e profissional no Centro de Atenção Psicossocial (CAPS). Focada na construção de sistemas robustos e arquiteturas eficientes, unindo código, acessibilidade e saúde mental para resolver problemas reais do setor público.
+</p>
+<div class="hero-acoes">
+    <a class="btn-roxo" href="https://github.com/afloreto" target="_blank">Ver GitHub</a>
+    <a class="btn-ghost" href="mailto:ss.emis64@gmail.com">Entrar em contato</a>
+</div>
+<div class="chips">
+    <span class="chip destaque">Java</span>
+    <span class="chip destaque">Spring Boot</span>
+    <span class="chip destaque">Tecnologia para Inclusão</span>
+    <span class="chip">C# & ASP.NET</span>
+    <span class="chip">SQL</span>
+    <span class="chip">Libras Fluente</span>
+    <span class="chip">Campo Verde — MT</span>
+</div>
+</div>
+
+<div class="divisor"></div>
+
+<section id="projetos">
+<p class="label-secao">Portfólio</p>
+<p class="titulo-secao">Projetos em Destaque</p>
+
+<div class="projetos-grid">
+    <div class="card-projeto">
+        <div class="card-topo">
+        <span class="projeto-tag">TCC · IFMT · Saúde Mental</span>
+        <h2>ComunicaFácil</h2>
+        <p>Solução de tecnologia assistiva focada no acolhimento de pacientes surdos com privação linguística no ambiente de cuidado psicossocial.</p>
+        </div>
+        <div class="card-corpo">
+        <p class="card-desc">
+            Nascido da vivência real no SUS, o sistema resolve a lacuna de comunicação clínica. Permite ao paciente indicar sintomas, gatilhos e intensidade do sofrimento através de uma interface visual, gerando de forma automatizada relatórios padronizados (SOAP) para a equipe de saúde.
+        </p>
+        <div class="features">
+            <div class="feature">
+            <div class="f-n">Arquitetura</div>
+            <div class="f-d">Foco no processamento de dados clínicos</div>
+            </div>
+            <div class="feature">
+            <div class="f-n">Zero Texto</div>
+            <div class="f-d">Acessibilidade cognitiva e visual</div>
+            </div>
+            <div class="feature">
+            <div class="f-n">Segurança</div>
+            <div class="f-d">Conformidade com a LGPD (Stateless)</div>
+            </div>
+            <div class="feature">
+            <div class="f-n">Automação</div>
+            <div class="f-d">Geração automática de prontuário SOAP</div>
+            </div>
+        </div>
+        <div class="stack">
+            <span class="stack-tag">Flutter</span>
+            <span class="stack-tag">Integração de APIs</span>
+            <span class="stack-tag">Lottie</span>
+            <span class="stack-tag">Acessibilidade (WCAG)</span>
+        </div>
+        </div>
+        <div class="card-rodape">
+        <a class="btn-mini" href="https://github.com/afloreto" target="_blank">Ver no GitHub</a>
+        </div>
+    </div>
+
+    <div class="card-projeto">
+        <div class="card-topo alt">
+        <span class="projeto-tag alt">Desenvolvimento Web · Gestão</span>
+        <h2>Acadêmico WEB</h2>
+        <p>Sistema digital desenvolvido para gestão e organização de fluxos institucionais.</p>
+        </div>
+        <div class="card-corpo">
+        <p class="card-desc">
+            Projeto acadêmico focado na construção de um sistema de gestão robusto, aplicando os conceitos fundamentais do padrão MVC. O objetivo principal foi criar uma arquitetura escalável no back-end, garantindo a integridade dos dados e uma comunicação fluida com as interfaces front-end estruturadas com HTML e CSS.
+        </p>
+        <div class="stack">
+            <span class="stack-tag">C#</span>
+            <span class="stack-tag">ASP.NET MVC</span>
+            <span class="stack-tag">Banco de Dados</span>
+            <span class="stack-tag">HTML & CSS</span>
+        </div>
+        </div>
+        <div class="card-rodape">
+        <a class="btn-mini" href="https://github.com/afloreto" target="_blank">Ver no GitHub</a>
+        </div>
+    </div>
+</div>
+</section>
+
+<div class="divisor"></div>
+
+<section id="skills">
+<p class="label-secao">Habilidades</p>
+<p class="titulo-secao">O que eu sei fazer</p>
+<div class="skills-grid">
+    <div class="skill-card">
+    <h3>Back-end & Banco de Dados</h3>
+    <div class="pills">
+        <span class="pill roxo">Java</span>
+        <span class="pill roxo">Spring Boot</span>
+        <span class="pill roxo">C#</span>
+        <span class="pill roxo">ASP.NET</span>
+        <span class="pill">SQL</span>
+        <span class="pill">Python</span>
+        <span class="pill">APIs REST</span>
+    </div>
+    </div>
+    <div class="skill-card">
+    <h3>Acessibilidade & Inclusão</h3>
+    <div class="pills">
+        <span class="pill roxo">Libras — fluente</span>
+        <span class="pill">Design Inclusivo</span>
+        <span class="pill">Tecnologia Assistiva</span>
+        <span class="pill">WCAG 2.1</span>
+    </div>
+    </div>
+    <div class="skill-card">
+    <h3>Front-end & Mobile</h3>
+    <div class="pills">
+        <span class="pill">Flutter</span>
+        <span class="pill">HTML & CSS</span>
+        <span class="pill">Javascript</span>
+        <span class="pill">React</span>
+    </div>
+    </div>
+    <div class="skill-card">
+    <h3>Ferramentas & Deploy</h3>
+    <div class="pills">
+        <span class="pill">Git & GitHub</span>
+        <span class="pill">Docker</span>
+        <span class="pill">AWS</span>
+        <span class="pill">Google Cloud</span>
+        <span class="pill">Figma</span>
+    </div>
+    </div>
+</div>
+</section>
+
+<div class="divisor"></div>
+
+<section>
+<p class="label-secao">Por que eu</p>
+<p class="titulo-secao">Diferenciais</p>
+<div class="dif-grid">
+    <div class="dif">
+    <span class="dif-num">01</span>
+    <p><strong>Foco em Back-end e Inclusão:</strong> Capacidade de construir sistemas robustos e seguros (Java, Spring, C#) pensados desde a base arquitetural para a acessibilidade digital.</p>
+    </div>
+    <div class="dif">
+    <span class="dif-num">02</span>
+    <p><strong>Vivência Clínica e Setor Público:</strong> Profissional do CAPS, o que me permite entender a regra de negócio da saúde e validar soluções tecnológicas diretamente com os usuários finais em ambiente real.</p>
+    </div>
+    <div class="dif">
+    <span class="dif-num">03</span>
+    <p><strong>Comunicação e Fluência em Libras:</strong> Habilidade extremamente rara em profissionais de TI, agregando imenso valor no desenvolvimento de produtos que precisam alcançar a comunidade surda.</p>
+    </div>
+    <div class="dif">
+    <span class="dif-num">04</span>
+    <p><strong>Automação e Gestão de Fluxos:</strong> Aplico a tecnologia para resolver gargalos reais, utilizando scripts em Python e ferramentas digitais para automatizar e organizar documentações institucionais, atas (RAPS) e fluxos administrativos no setor público.</p>
+    </div>
+</div>
+</section>
+
+<div class="divisor"></div>
+
+<section id="contato">
+<p class="label-secao">Vamos conversar</p>
+<p class="titulo-secao">Contato</p>
+<div class="contato-grid">
+    <a class="contato-card" href="mailto:ss.emis64@gmail.com">
+    <div class="ico">✉</div>
+    <div>
+        <div class="c-label">E-mail</div>
+        <div class="c-val">ss.emis64@gmail.com</div>
+    </div>
+    </a>
+    <a class="contato-card" href="https://linkedin.com/in/sienesantos" target="_blank">
+    <div class="ico">in</div>
+    <div>
+        <div class="c-label">LinkedIn</div>
+        <div class="c-val">sienesantos</div>
+    </div>
+    </a>
+    <a class="contato-card" href="https://github.com/afloreto" target="_blank">
+    <div class="ico">GH</div>
+    <div>
+        <div class="c-label">GitHub</div>
+        <div class="c-val">afloreto</div>
+    </div>
+    </a>
+    <div class="contato-card">
+    <div class="ico">📍</div>
+    <div>
+        <div class="c-label">Localização</div>
+        <div class="c-val">Campo Verde — MT</div>
+    </div>
+    </div>
+</div>
+</section>
+
+<footer>
+Siene dos Santos Rosa &nbsp;·&nbsp; Campo Verde, MT &nbsp;·&nbsp; 2026
+</footer>
+
+</body>
+</html>
