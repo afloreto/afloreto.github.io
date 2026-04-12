@@ -71,10 +71,28 @@ nav a:hover { color: var(--roxo-md); }
 
 .hero {
     padding: 100px 2.5rem 90px;
-    max-width: 860px;
+    max-width: 1000px;
     margin: 0 auto;
     position: relative;
 }
+
+.hero-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.hero-left {
+    flex: 1.2;
+    min-width: 320px;
+}
+
+.hero-right {
+    flex: 1;
+    min-width: 300px;
+}
+
 .hero-tag {
     display: inline-flex;
     align-items: center;
@@ -96,7 +114,7 @@ nav a:hover { color: var(--roxo-md); }
 }
 .hero h1 {
     font-family: 'DM Serif Display', serif;
-    font-size: clamp(42px, 7vw, 72px);
+    font-size: clamp(38px, 6vw, 68px);
     line-height: 1.05;
     letter-spacing: -2px;
     color: var(--branco);
@@ -113,10 +131,50 @@ nav a:hover { color: var(--roxo-md); }
     font-size: 16px;
     font-weight: 300;
     color: rgba(253, 251, 253, 0.55);
-    max-width: 540px;
     line-height: 1.7;
     margin-bottom: 40px;
 }
+
+.terminal-container {
+    background-color: rgba(24, 17, 36, 0.7);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    transition: 0.3s ease;
+}
+
+.terminal-container:hover {
+    transform: translateY(-5px);
+    border-color: var(--rosa);
+}
+
+.terminal-header {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 15px;
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.control { width: 10px; height: 10px; border-radius: 50%; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.terminal-body {
+    padding: 20px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.j-keyword { color: #c678dd; } /* public, class, new */
+.j-type { color: #e5c07b; }    /* String, Boolean */
+.j-string { color: #98c379; }  /* "Texto" */
+.j-annotation { color: #d19a66; } /* @SpringBoot */
+.j-comment { color: #5c6370; font-style: italic; }
+
 .hero-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn-roxo {
     background: linear-gradient(135deg, #9D75CB 0%, #B685B2 100%);
@@ -406,24 +464,53 @@ footer {
 </nav>
 
 <div class="hero">
-<div class="hero-tag">Disponível para oportunidades · 2026</div>
-<h1>Desenvolvedora<br>Back-end &<br><em>Tecnologia Inclusiva</em>.</h1>
-<p class="bio">
-    Estudante de TADS no IFMT e profissional no Centro de Atenção Psicossocial (CAPS). Focada na construção de sistemas robustos e arquiteturas eficientes, unindo código, acessibilidade e saúde mental para resolver problemas reais do setor público.
-</p>
-<div class="hero-acoes">
-    <a class="btn-roxo" href="https://github.com/afloreto" target="_blank">Ver GitHub</a>
-    <a class="btn-ghost" href="mailto:ss.emis64@gmail.com">Entrar em contato</a>
-</div>
-<div class="chips">
-    <span class="chip destaque">Java</span>
-    <span class="chip destaque">Spring Boot</span>
-    <span class="chip destaque">Tecnologia para Inclusão</span>
-    <span class="chip">C# & ASP.NET</span>
-    <span class="chip">SQL</span>
-    <span class="chip">Libras Fluente</span>
-    <span class="chip">Campo Verde — MT</span>
-</div>
+    <div class="hero-tag">Disponível para oportunidades · 2026</div>
+    <h1>Desenvolvedora<br>Back-end &<br><em>Tecnologia Inclusiva</em>.</h1>
+    
+    <div class="hero-wrapper">
+        <div class="hero-left">
+            <p class="bio">
+                Estudante de TADS no IFMT e profissional no Centro de Atenção Psicossocial (CAPS). Focada na construção de sistemas robustos e arquiteturas eficientes, unindo código, acessibilidade e saúde mental para resolver problemas reais do setor público.
+            </p>
+            <div class="hero-acoes">
+                <a class="btn-roxo" href="https://github.com/afloreto" target="_blank">Ver GitHub</a>
+                <a class="btn-ghost" href="mailto:ss.emis64@gmail.com">Entrar em contato</a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <span class="control red"></span>
+                    <span class="control yellow"></span>
+                    <span class="control green"></span>
+                </div>
+                <div class="terminal-body">
+                    <pre><code><span class="j-annotation">@SpringBootApplication</span>
+<span class="j-keyword">public class</span> <span class="j-type">SieneDev</span> {
+<span class="j-keyword">public static void</span> <span class="j-type">main</span>(<span class="j-type">String</span>[] args) {
+    <span class="j-type">DevProfile</span> siene = <span class="j-keyword">new</span> <span class="j-type">DevProfile</span>();
+    siene.setFocus(<span class="j-string">"Back-end"</span>);
+    siene.setLibrasFluente(<span class="j-keyword">true</span>);
+    
+    <span class="j-comment">// Start Impactful Project</span>
+    siene.execute(<span class="j-string">"ComunicaFácil"</span>);
+}
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chips">
+        <span class="chip destaque">Java</span>
+        <span class="chip destaque">Spring Boot</span>
+        <span class="chip destaque">Tecnologia para Inclusão</span>
+        <span class="chip">C# & ASP.NET</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Libras Fluente</span>
+        <span class="chip">Campo Verde — MT</span>
+    </div>
 </div>
 
 <div class="divisor"></div>
@@ -518,7 +605,7 @@ footer {
     <div class="skill-card">
     <h3>Acessibilidade & Inclusão</h3>
     <div class="pills">
-        <span class="pill roxo">Libras — fluente</span>
+        <span class="pill roxo">Libras - fluente</span>
         <span class="pill">Design Inclusivo</span>
         <span class="pill">Tecnologia Assistiva</span>
         <span class="pill">WCAG 2.1</span>
@@ -602,7 +689,7 @@ footer {
     <div class="ico">📍</div>
     <div>
         <div class="c-label">Localização</div>
-        <div class="c-val">Campo Verde — MT</div>
+        <div class="c-val">Campo Verde - MT</div>
     </div>
     </div>
 </div>
