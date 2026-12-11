@@ -1,703 +1,441 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Siene Santos - Desenvolvedora Back-end</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siene Santos | Desenvolvedora back-end e tecnologia assistiva</title>
+<meta name="description" content="Portfólio de Siene Santos, desenvolvedora back-end. Crio apps acessíveis para pacientes surdos e para adultos em alfabetização, a partir do CAPS de Campo Verde (MT).">
+<link rel="icon" href="img/tina.png">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
-
-:root {
-    --preto: #181124; 
-    --roxo: #9D75CB;  
-    --roxo-md: #BFA8D9;
-    --roxo-lt: #EFEAF5;
-    --roxo-xlt: #F9F7FB;
-    --rosa: #D9849B;  
-    --rosa-lt: #F2D5DD;
-    --branco: #FDFBFD; 
-    --cinza: #A09AAB;
-    --cinza-lt: #2B2236;
-    --borda: rgba(191, 168, 217, 0.15);
-    --borda-roxo: rgba(217, 132, 155, 0.25);
+@font-face{font-family:'Pixelify Sans';src:url(fonts/PixelifySans.ttf) format('truetype');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible';src:url(fonts/Atkinson-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible';src:url(fonts/Atkinson-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+:root{
+  --fundo:#F3EEFF;
+  --fundo-2:#E2D8FF;
+  --tinta:#2E2350;
+  --tinta-suave:#564A7C;
+  --lavanda:#9985FB;
+  --lavanda-escura:#6149D1;
+  --girassol:#FFB84D;
+  --coral:#FF908D;
+  --menta:#3FBF9B;
+  --menta-escura:#1F8A6B;
+  --branco:#FFFFFF;
 }
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html {
-    scroll-behavior: smooth;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  font-family:'Atkinson Hyperlegible',system-ui,sans-serif;
+  font-size:1.0625rem;line-height:1.65;color:var(--tinta);
+  background-color:var(--fundo);
+  background-image:linear-gradient(var(--fundo-2) 2px,transparent 2px),linear-gradient(90deg,var(--fundo-2) 2px,transparent 2px);
+  background-size:48px 48px;background-position:-1px -1px;
 }
+img.pixel{image-rendering:pixelated;image-rendering:crisp-edges}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lavanda-escura);outline-offset:4px}
+.pular{position:absolute;left:-999px;top:8px;background:var(--tinta);color:var(--branco);padding:8px 14px;z-index:10}
+.pular:focus{left:8px}
+.pixelfont{font-family:'Pixelify Sans',monospace}
 
-body {
-    font-family: 'DM Sans', sans-serif;
-    background-color: var(--preto);
-    background-image: 
-        radial-gradient(circle at 15% 100px, rgba(217, 132, 155, 0.08), transparent 30%),
-        radial-gradient(circle at 85% 40%, rgba(157, 117, 203, 0.08), transparent 35%);
-    background-attachment: fixed;
-    color: var(--branco);
-    line-height: 1.6;
-}
-
-nav {
-    padding: 0 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 60px;
-    border-bottom: 1px solid var(--borda);
-    position: sticky;
-    top: 0;
-    background: rgba(24, 17, 36, 0.95);
-    backdrop-filter: blur(8px);
-    z-index: 100;
-}
-.logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 18px;
-    color: var(--branco);
-    letter-spacing: -0.3px;
-}
-.logo span { color: var(--roxo-md); }
-nav .links { display: flex; gap: 28px; }
-nav a {
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 400;
-    color: rgba(253, 251, 253, 0.45);
-    transition: color 0.2s;
-}
-nav a:hover { color: var(--roxo-md); }
-
-.hero {
-    padding: 100px 2.5rem 90px;
-    max-width: 1000px;
-    margin: 0 auto;
-    position: relative;
+/* painel em pixel: borda escura com cantos recortados e sombra deslocada */
+.painel{
+  --sombra:var(--lavanda);
+  background:var(--branco);
+  box-shadow:
+    0 -4px 0 0 var(--tinta),0 4px 0 0 var(--tinta),-4px 0 0 0 var(--tinta),4px 0 0 0 var(--tinta),
+    10px 12px 0 0 var(--sombra);
 }
 
-.hero-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    flex-wrap: wrap;
+.topo{max-width:1140px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Pixelify Sans',monospace;font-size:1.3rem;font-weight:700}
+.marca img{width:30px}
+.topo nav{display:flex;gap:24px;font-family:'Pixelify Sans',monospace;font-size:1.05rem;flex-wrap:wrap}
+.topo nav a{text-decoration:none}
+.topo nav a:hover{color:var(--lavanda-escura);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* HERO */
+.hero{max-width:1140px;margin:0 auto;padding:36px 24px 40px;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.ola{font-family:'Pixelify Sans',monospace;font-size:1.3rem;color:var(--lavanda-escura);margin-bottom:6px}
+.hero h1{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:clamp(3.2rem,8vw,6rem);line-height:.92;color:var(--tinta);text-shadow:6px 6px 0 var(--lavanda);margin-bottom:24px}
+.hero .cargo{font-size:clamp(1.25rem,2.3vw,1.55rem);font-weight:700;line-height:1.35;margin-bottom:16px;max-width:24em}
+.hero .bio{color:var(--tinta-suave);max-width:33em;margin-bottom:32px}
+.acoes{display:flex;gap:20px;flex-wrap:wrap}
+.botao{
+  font-family:'Pixelify Sans',monospace;font-size:1.1rem;font-weight:600;text-decoration:none;
+  display:inline-block;padding:10px 22px;color:var(--tinta);background:var(--girassol);
+  box-shadow:0 -4px 0 0 var(--tinta),0 4px 0 0 var(--tinta),-4px 0 0 0 var(--tinta),4px 0 0 0 var(--tinta),6px 8px 0 0 var(--tinta);
+}
+.botao:hover{background:#FFC871}
+.botao:active{transform:translate(4px,6px);box-shadow:0 -4px 0 0 var(--tinta),0 4px 0 0 var(--tinta),-4px 0 0 0 var(--tinta),4px 0 0 0 var(--tinta)}
+.botao.claro{background:var(--branco)}
+.botao.claro:hover{background:var(--fundo-2)}
+
+/* cena */
+.cena-moldura{padding:0;--sombra:var(--coral)}
+.cena{
+  position:relative;aspect-ratio:5/4;overflow:hidden;
+  background:linear-gradient(to bottom,#C2AEFF 0 16%,#CFBFFF 16% 30%,#DCD0FF 30% 43%,#EADFFF 43% 54%,#FFE1EE 54% 64%,#FFD9B8 64% 72%,
+    #8FDDB9 72% 75%,var(--menta) 75% 88%,#33A786 88% 100%);
+}
+.cena > *{position:absolute}
+.cena .sol{left:72%;top:calc(72% - 44px);width:80px}
+.cena .nuvem{width:96px}
+.cena .flor{width:42px;bottom:4%}
+.cena .bup,.cena .tina{bottom:9%;width:25%}
+.cena .bup{left:20%}
+.cena .tina{left:52%}
+.balao{
+  left:7%;top:8%;max-width:64%;background:var(--branco);color:var(--tinta);
+  font-family:'Pixelify Sans',monospace;font-size:clamp(.95rem,1.6vw,1.12rem);line-height:1.3;padding:10px 14px;
+  box-shadow:0 -4px 0 0 var(--tinta),0 4px 0 0 var(--tinta),-4px 0 0 0 var(--tinta),4px 0 0 0 var(--tinta);
+}
+.balao::after{content:"";position:absolute;left:34%;bottom:-12px;width:12px;height:8px;background:var(--branco);box-shadow:4px 4px 0 0 var(--tinta),0 4px 0 0 var(--tinta),-4px 0 0 0 var(--tinta)}
+.coracao{left:46%;top:44%;width:28px;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .coracao{animation:sobe 2.6s steps(13) .7s 1 forwards}
+  @keyframes sobe{0%{opacity:0;transform:translateY(0)}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-104px)}}
 }
 
-.hero-left {
-    flex: 1.2;
-    min-width: 320px;
-}
+/* ficha de personagem */
+.ficha{max-width:1140px;margin:24px auto 0;padding:0 24px}
+.ficha dl{display:grid;grid-template-columns:repeat(5,1fr);--sombra:var(--menta)}
+.ficha dl > div{padding:16px 18px;border-right:4px dashed var(--fundo-2)}
+.ficha dl > div:last-child{border-right:0}
+.ficha dt{font-family:'Pixelify Sans',monospace;font-size:.95rem;color:var(--lavanda-escura)}
+.ficha dd{font-weight:700;line-height:1.35}
 
-.hero-right {
-    flex: 1;
-    min-width: 300px;
-}
+section{max-width:1140px;margin:0 auto;padding:96px 24px 24px}
+h2{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:clamp(2.1rem,4.4vw,3rem);line-height:1.05;margin-bottom:14px}
+.intro{color:var(--tinta-suave);max-width:40em;margin-bottom:44px}
 
-.hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(217, 132, 155, 0.1);
-    border: 1px solid rgba(217, 132, 155, 0.3);
-    padding: 5px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--rosa);
-    margin-bottom: 28px;
-}
-.hero-tag::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--rosa);
-}
-.hero h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(38px, 6vw, 68px);
-    line-height: 1.05;
-    letter-spacing: -2px;
-    color: var(--branco);
-    margin-bottom: 24px;
-}
-.hero h1 em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--roxo-md), var(--rosa));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-.hero .bio {
-    font-size: 16px;
-    font-weight: 300;
-    color: rgba(253, 251, 253, 0.55);
-    line-height: 1.7;
-    margin-bottom: 40px;
-}
+/* por que */
+.porque{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+.porque .texto p{max-width:36em;margin-bottom:16px}
+.porque .texto p:first-of-type{font-size:1.2rem}
+.citacao{padding:28px 26px;--sombra:var(--girassol);position:relative}
+.citacao img{width:72px;margin-bottom:12px}
+.citacao blockquote{font-family:'Pixelify Sans',monospace;font-size:1.45rem;line-height:1.3}
+.citacao p{margin-top:16px;color:var(--tinta-suave);font-size:.98rem}
+.principios{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}
+.principios li{padding:18px 18px 16px;--sombra:var(--fundo-2)}
+.principios strong{display:block;font-family:'Pixelify Sans',monospace;font-size:1.15rem;font-weight:600;margin-bottom:4px}
+.principios span{color:var(--tinta-suave);font-size:.98rem;line-height:1.5;display:block}
+.principios li::before{content:"";display:block;width:16px;height:16px;margin-bottom:12px;background:var(--cor,var(--lavanda))}
 
-.terminal-container {
-    background-color: rgba(24, 17, 36, 0.7);
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    transition: 0.3s ease;
-}
+/* projetos */
+.projeto{padding:34px;margin-bottom:64px}
+.projeto header{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.projeto header img{width:72px;flex:none}
+.projeto h3{font-family:'Pixelify Sans',monospace;font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.05}
+.selo{display:inline-block;margin-top:8px;padding:2px 10px;font-size:.92rem;font-weight:700;background:var(--cor);color:var(--tinta)}
+.projeto p{max-width:38em}
+.projeto ul.faz{margin:16px 0 22px;list-style:none;max-width:38em}
+.projeto ul.faz li{padding-left:22px;position:relative;margin-bottom:6px}
+.projeto ul.faz li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;background:var(--cor)}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{font-family:'Pixelify Sans',monospace;font-size:.95rem;padding:2px 12px;background:var(--fundo);box-shadow:0 0 0 2px var(--tinta)}
 
-.terminal-container:hover {
-    transform: translateY(-5px);
-    border-color: var(--rosa);
+.cf{--cor:#9BE3C8;--sombra:var(--menta)}
+.cf-topo{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fluxo{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;list-style:none;counter-reset:passo}
+.fluxo li{text-align:center}
+.telefone{
+  width:min(100%,210px);margin:0 auto 14px;padding:8px;background:var(--tinta);
+  box-shadow:0 -4px 0 0 var(--tinta),0 4px 0 0 var(--tinta),-4px 0 0 0 var(--tinta),4px 0 0 0 var(--tinta);
 }
+.telefone img{display:block;width:100%;height:auto}
+.fluxo span{display:block;font-size:.98rem;color:var(--tinta-suave);max-width:16em;margin:0 auto}
 
-.terminal-header {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 10px 15px;
-    display: flex;
-    gap: 8px;
-    border-bottom: 1px solid var(--borda);
-}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.dupla .projeto{margin-bottom:0}
+.sinale{--cor:#D3CAFF;--sombra:var(--lavanda)}
+.sinale .telefone{width:min(68%,220px);margin:8px auto 22px}
+.bupetina{--cor:#FFE0A6;--sombra:var(--girassol)}
+.mascotes{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:8px 0 22px;padding:16px 0 10px;
+  background:linear-gradient(to bottom,#FFF3DC 0 74%,var(--menta) 74% 80%,#33A786 80%)}
+.mascotes img{width:30%}
 
-.control { width: 10px; height: 10px; border-radius: 50%; }
-.red { background: #ff5f56; }
-.yellow { background: #ffbd2e; }
-.green { background: #27c93f; }
+.origem{margin:0 0 22px;padding:14px 18px;background:var(--fundo);box-shadow:-6px 0 0 0 var(--cor);max-width:38em}
+.origem strong{display:block;font-family:'Pixelify Sans',monospace;font-size:1.05rem;font-weight:600;color:var(--lavanda-escura);margin-bottom:2px}
+.origem p{margin:0}
 
-.terminal-body {
-    padding: 20px;
-    font-family: 'Consolas', 'Monaco', monospace;
-    font-size: 13px;
-    line-height: 1.5;
-}
+/* time */
+.time{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:28px 36px}
+.time li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.time li::before{content:"";width:28px;height:28px;margin-top:4px;background:var(--cor);box-shadow:0 0 0 3px var(--tinta)}
+.time strong{display:block;font-size:1.1rem}
+.time span{color:var(--tinta-suave)}
 
-.j-keyword { color: #c678dd; } /* public, class, new */
-.j-type { color: #e5c07b; }    /* String, Boolean */
-.j-string { color: #98c379; }  /* "Texto" */
-.j-annotation { color: #d19a66; } /* @SpringBoot */
-.j-comment { color: #5c6370; font-style: italic; }
+/* inventário */
+.grupo{font-family:'Pixelify Sans',monospace;font-size:1.3rem;margin:36px 0 18px}
+.grupo:first-of-type{margin-top:0}
+.inventario{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:24px}
+.slot{--sombra:var(--fundo-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 8px 12px;text-align:center;font-size:.95rem;min-height:120px}
+.slot img{width:44px;height:44px}
+.slot.especial{--sombra:var(--menta)}
 
-.hero-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn-roxo {
-    background: linear-gradient(135deg, #9D75CB 0%, #B685B2 100%);
-    color: white;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: opacity 0.2s, transform 0.2s;
-    border: 1px solid rgba(255,255,255,0.1);
-}
-.btn-roxo:hover { 
-    opacity: 0.9;
-    transform: translateY(-1px);
-}
-.btn-ghost {
-    background: transparent;
-    color: rgba(253, 251, 253, 0.6);
-    border: 1px solid var(--borda);
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: border-color 0.2s, color 0.2s;
-}
-.btn-ghost:hover { border-color: var(--roxo-md); color: var(--roxo-md); }
+/* contato */
+.dialogo{display:grid;grid-template-columns:auto 1fr;gap:30px;padding:30px 34px;align-items:start;--sombra:var(--coral)}
+.retrato{width:124px;padding:12px;background:#FFF3DC;box-shadow:0 0 0 4px var(--tinta)}
+.retrato img{width:100%;display:block}
+.quem{font-family:'Pixelify Sans',monospace;color:var(--lavanda-escura);font-size:1.25rem;margin-bottom:6px}
+.dialogo p{max-width:38em;margin-bottom:18px}
+.menu{list-style:none;font-family:'Pixelify Sans',monospace;font-size:1.3rem}
+.menu a{display:inline-flex;gap:14px;align-items:baseline;text-decoration:none;padding:4px 0}
+.menu a::before{content:"\25B6";color:var(--coral);visibility:hidden;font-size:.9rem}
+.menu a:hover::before,.menu a:focus-visible::before{visibility:visible}
+.menu small{font-family:'Atkinson Hyperlegible',sans-serif;font-size:.98rem;color:var(--tinta-suave)}
 
-.chips {
-    display: flex; gap: 8px; flex-wrap: wrap;
-    margin-top: 48px;
-}
-.chip {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 5px 13px;
-    border-radius: 20px;
-    font-size: 12px;
-    color: rgba(253, 251, 253, 0.6);
-}
-.chip.destaque {
-    background: rgba(157, 117, 203, 0.15);
-    border-color: rgba(157, 117, 203, 0.3);
-    color: var(--roxo-md);
-    font-weight: 500;
-}
+footer{max-width:1140px;margin:0 auto;padding:72px 24px 48px;color:var(--tinta-suave);font-size:.92rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-.divisor {
-    height: 1px;
-    background: var(--borda);
-    max-width: 860px;
-    margin: 0 auto;
+@media (max-width:960px){
+  .hero,.porque,.cf-topo,.dupla{grid-template-columns:1fr}
+  .ficha dl{grid-template-columns:repeat(2,1fr)}
+  .ficha dl > div{border-right:0;border-bottom:4px dashed var(--fundo-2)}
+  .principios{grid-template-columns:repeat(2,1fr)}
+  .time{grid-template-columns:1fr}
 }
-
-section {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 64px 2.5rem;
-}
-.label-secao {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--roxo-md);
-    margin-bottom: 8px;
-}
-.titulo-secao {
-    font-family: 'DM Serif Display', serif;
-    font-size: 28px;
-    color: var(--branco);
-    letter-spacing: -0.5px;
-    margin-bottom: 32px;
-}
-
-.projetos-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-}
-
-.card-projeto {
-    border: 1px solid var(--borda);
-    border-radius: 16px;
-    overflow: hidden;
-    background: rgba(255,255,255,0.02);
-}
-.card-topo {
-    padding: 32px 32px 28px;
-    background: linear-gradient(135deg, rgba(157, 117, 203, 0.15) 0%, rgba(217, 132, 155, 0.05) 100%);
-    border-bottom: 1px solid var(--borda);
-    position: relative;
-}
-.card-topo.alt {
-    background: linear-gradient(135deg, rgba(217, 132, 155, 0.1) 0%, rgba(157, 117, 203, 0.05) 100%);
-}
-.projeto-tag {
-    display: inline-block;
-    background: rgba(217, 132, 155, 0.15);
-    border: 1px solid rgba(217, 132, 155, 0.3);
-    padding: 3px 10px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--rosa);
-    letter-spacing: 0.5px;
-    margin-bottom: 14px;
-}
-.projeto-tag.alt {
-    background: rgba(157, 117, 203, 0.15);
-    border-color: rgba(157, 117, 203, 0.3);
-    color: var(--roxo-md);
-}
-.card-topo h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 32px;
-    color: white;
-    letter-spacing: -1px;
-    margin-bottom: 8px;
-}
-.card-topo p {
-    font-size: 14px;
-    color: rgba(253, 251, 253, 0.7);
-    line-height: 1.6;
-    max-width: 520px;
-}
-.card-corpo { padding: 28px 32px; }
-.card-desc {
-    font-size: 14px;
-    color: rgba(253, 251, 253, 0.6);
-    line-height: 1.75;
-    margin-bottom: 24px;
-}
-.features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 10px;
-    margin-bottom: 24px;
-}
-.feature {
-    background: rgba(157, 117, 203, 0.05);
-    border: 1px solid rgba(157, 117, 203, 0.15);
-    border-radius: 10px;
-    padding: 12px 16px;
-}
-.feature .f-n { font-size: 12px; font-weight: 600; color: var(--roxo-md); margin-bottom: 2px; }
-.feature .f-d { font-size: 11px; color: rgba(253, 251, 253, 0.45); }
-.stack { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
-.stack-tag {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 500;
-    color: rgba(253, 251, 253, 0.6);
-}
-.card-rodape {
-    border-top: 1px solid var(--borda);
-    padding: 16px 32px;
-    display: flex; gap: 10px;
-}
-.btn-mini {
-    padding: 8px 16px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid rgba(157, 117, 203, 0.3);
-    color: var(--roxo-md);
-    background: rgba(157, 117, 203, 0.08);
-    transition: background 0.2s;
-}
-.btn-mini:hover { background: rgba(157, 117, 203, 0.2); }
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
-}
-.skill-card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    padding: 20px 20px;
-    transition: border-color 0.2s, background 0.2s;
-}
-.skill-card:hover { 
-    border-color: rgba(217, 132, 155, 0.4); 
-    background: rgba(255, 255, 255, 0.04);
-}
-.skill-card h3 {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: rgba(253, 251, 253, 0.4);
-    margin-bottom: 12px;
-}
-.pills { display: flex; flex-wrap: wrap; gap: 7px; }
-.pill {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 4px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    color: rgba(253, 251, 253, 0.7);
-}
-.pill.roxo {
-    background: rgba(157, 117, 203, 0.15);
-    border-color: rgba(157, 117, 203, 0.25);
-    color: var(--roxo-md);
-    font-weight: 500;
-}
-
-.dif-grid { display: flex; flex-direction: column; gap: 10px; }
-.dif {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    background: rgba(255,255,255,0.02);
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    padding: 18px 20px;
-}
-.dif-num {
-    font-family: 'DM Serif Display', serif;
-    font-size: 22px;
-    color: rgba(217, 132, 155, 0.6);
-    line-height: 1;
-    min-width: 28px;
-    padding-top: 2px;
-}
-.dif p { font-size: 14px; color: rgba(253, 251, 253, 0.65); line-height: 1.6; }
-
-.contato-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 12px;
-}
-.contato-card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    padding: 18px 20px;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    transition: border-color 0.2s, background 0.2s;
-}
-.contato-card:hover { 
-    border-color: rgba(217, 132, 155, 0.4); 
-    background: rgba(255, 255, 255, 0.04);
-}
-.ico {
-    width: 38px; height: 38px;
-    border-radius: 10px;
-    background: rgba(157, 117, 203, 0.15);
-    border: 1px solid rgba(157, 117, 203, 0.2);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 15px;
-    flex-shrink: 0;
-}
-.c-label { font-size: 11px; color: rgba(253, 251, 253, 0.4); margin-bottom: 2px; }
-.c-val { font-size: 13px; font-weight: 500; color: rgba(253, 251, 253, 0.85); }
-
-footer {
-    text-align: center;
-    padding: 32px 2rem;
-    font-size: 12px;
-    color: rgba(253, 251, 253, 0.3);
-    border-top: 1px solid var(--borda);
+@media (max-width:600px){
+  .projeto{padding:26px 20px}
+  .fluxo{grid-template-columns:1fr}
+  .principios{grid-template-columns:1fr}
+  .ficha dl{grid-template-columns:1fr}
+  .dialogo{grid-template-columns:1fr}
+  .retrato{width:96px}
+  section{padding-top:72px}
 }
 </style>
 </head>
 <body>
+<a class="pular" href="#projetos">Pular para os projetos</a>
 
-<nav>
-<span class="logo">Siene Santos<span>.</span></span>
-<div class="links">
+<div class="topo">
+  <a class="marca" href="#"><img class="pixel" src="img/tina.png" alt="">Siene Santos</a>
+  <nav aria-label="Seções">
+    <a href="#porque">Por que acessibilidade</a>
     <a href="#projetos">Projetos</a>
-    <a href="#skills">Skills</a>
+    <a href="#habilidades">Habilidades</a>
     <a href="#contato">Contato</a>
+  </nav>
 </div>
-</nav>
 
+<main>
 <div class="hero">
-    <div class="hero-tag">Disponível para oportunidades · 2026</div>
-    <h1>Desenvolvedora<br>Back-end &<br><em>Tecnologia Inclusiva</em>.</h1>
-    
-    <div class="hero-wrapper">
-        <div class="hero-left">
-            <p class="bio">
-                Estudante de TADS no IFMT e profissional no Centro de Atenção Psicossocial (CAPS). Focada na construção de sistemas robustos e arquiteturas eficientes, unindo código, acessibilidade e saúde mental para resolver problemas reais do setor público.
-            </p>
-            <div class="hero-acoes">
-                <a class="btn-roxo" href="https://github.com/afloreto" target="_blank">Ver GitHub</a>
-                <a class="btn-ghost" href="mailto:ss.emis64@gmail.com">Entrar em contato</a>
-            </div>
-        </div>
-
-        <div class="hero-right">
-            <div class="terminal-container">
-                <div class="terminal-header">
-                    <span class="control red"></span>
-                    <span class="control yellow"></span>
-                    <span class="control green"></span>
-                </div>
-                <div class="terminal-body">
-                    <pre><code><span class="j-annotation">@SpringBootApplication</span>
-<span class="j-keyword">public class</span> <span class="j-type">SieneDev</span> {
-<span class="j-keyword">public static void</span> <span class="j-type">main</span>(<span class="j-type">String</span>[] args) {
-    <span class="j-type">DevProfile</span> siene = <span class="j-keyword">new</span> <span class="j-type">DevProfile</span>();
-    siene.setFocus(<span class="j-string">"Back-end"</span>);
-    siene.setLibrasFluente(<span class="j-keyword">true</span>);
-    
-    <span class="j-comment">// Start Impactful Project</span>
-    siene.execute(<span class="j-string">"ComunicaFácil"</span>);
-}
-}</code></pre>
-                </div>
-            </div>
-        </div>
+  <div>
+    <p class="ola">Oi, eu sou a</p>
+    <h1>Siene<br>Santos</h1>
+    <p class="cargo">Desenvolvedora back-end que cria tecnologia para quem não consegue usar a tecnologia comum.</p>
+    <p class="bio">Estudo Análise e Desenvolvimento de Sistemas no IFMT e trabalho no CAPS de Campo Verde (MT). Faço apps para pacientes surdos e para adultos que estão aprendendo a ler, e testo cada um com as pessoas que vão usar.</p>
+    <div class="acoes">
+      <a class="botao" href="#projetos">Ver meus projetos</a>
+      <a class="botao claro" href="#contato">Falar comigo</a>
     </div>
+  </div>
 
-    <div class="chips">
-        <span class="chip destaque">Java</span>
-        <span class="chip destaque">Spring Boot</span>
-        <span class="chip destaque">Tecnologia para Inclusão</span>
-        <span class="chip">C# & ASP.NET</span>
-        <span class="chip">SQL</span>
-        <span class="chip">Libras Fluente</span>
-        <span class="chip">Campo Verde — MT</span>
+  <figure class="painel cena-moldura">
+    <div class="cena" role="img" aria-label="Pixel art dos cachorrinhos Bup e Tina num gramado com girassóis">
+      <img class="pixel nuvem" style="left:6%;top:30%" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 5' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M3 0h4v1h2v1h2v1h1v2H0V3h1V1h2z'/%3E%3C/svg%3E" alt="">
+      <img class="pixel nuvem" style="left:70%;top:20%;width:72px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 5' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M3 0h4v1h2v1h2v1h1v2H0V3h1V1h2z'/%3E%3C/svg%3E" alt="">
+      <img class="pixel sol" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFB84D' d='M4 0h3v1h2v1h1v2h1v2H0V4h1V2h1V1h2z'/%3E%3Cpath fill='%23FFE3A3' d='M4 1h2v1H4zM3 2h1v1H3z'/%3E%3C/svg%3E" alt="">
+      <p class="balao">Oi! Somos o Bup e a Tina, mascotes de dois apps da Siene.</p>
+      <img class="pixel coracao" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23FF908D' d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z'/%3E%3C/svg%3E" alt="">
+      <img class="pixel bup" src="img/bup.png" alt="">
+      <img class="pixel tina" src="img/tina.png" alt="">
+      <img class="pixel flor" style="left:5%" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFB84D' d='M2 0h3v1h1v1h1v3H6v1H5v1H2V6H1V5H0V2h1V1h1z'/%3E%3Cpath fill='%237A4A2A' d='M2 2h3v3H2z'/%3E%3Cpath fill='%231F8A6B' d='M3 7h1v5H3zM4 9h2v1H4zM1 10h2v1H1z'/%3E%3C/svg%3E" alt="">
+      <img class="pixel flor" style="left:13%;width:34px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFB84D' d='M2 0h3v1h1v1h1v3H6v1H5v1H2V6H1V5H0V2h1V1h1z'/%3E%3Cpath fill='%237A4A2A' d='M2 2h3v3H2z'/%3E%3Cpath fill='%231F8A6B' d='M3 7h1v5H3zM4 9h2v1H4zM1 10h2v1H1z'/%3E%3C/svg%3E" alt="">
+      <img class="pixel flor" style="left:84%" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFB84D' d='M2 0h3v1h1v1h1v3H6v1H5v1H2V6H1V5H0V2h1V1h1z'/%3E%3Cpath fill='%237A4A2A' d='M2 2h3v3H2z'/%3E%3Cpath fill='%231F8A6B' d='M3 7h1v5H3zM4 9h2v1H4zM1 10h2v1H1z'/%3E%3C/svg%3E" alt="">
     </div>
+  </figure>
 </div>
 
-<div class="divisor"></div>
+<div class="ficha">
+  <dl class="painel">
+    <div><dt>Classe</dt><dd>Desenvolvedora back-end</dd></div>
+    <div><dt>Base</dt><dd>Campo Verde (MT)</dd></div>
+    <div><dt>Habilidade especial</dt><dd>Libras fluente</dd></div>
+    <div><dt>Missão atual</dt><dd>Validar o ComunicaFácil no CAPS</dd></div>
+    <div><dt>Aberta a</dt><dd>Estágio, emprego e projetos</dd></div>
+  </dl>
+</div>
+
+<section id="porque">
+  <h2>Por que tecnologia assistiva</h2>
+  <div class="porque">
+    <div class="texto">
+      <p>No CAPS eu vejo de perto uma coisa que quase ninguém vê: gente que chega em sofrimento e não consegue dizer o que sente.</p>
+      <p>Alguns pacientes são surdos e nunca aprenderam Libras nem português. Outros são adultos que não tiveram a chance de aprender a ler. A equipe quer ajudar, mas a conversa não acontece, e quem mais precisa de atendimento acaba sendo o mais difícil de atender.</p>
+      <p>Minha mãe é surda, e foi com ela, em casa, que eu aprendi Libras. Isso me fez olhar para esse problema de outro jeito. Percebi que podia juntar o que aprendo na faculdade com o que vivo no trabalho e construir as ferramentas que faltavam ali.</p>
+      <p>É por isso que eu gosto tanto de tecnologia assistiva. Ela não é um extra no fim do projeto. Ela decide se uma pessoa consegue ou não ser atendida, aprender, pegar o ônibus certo ou conferir o troco.</p>
+    </div>
+    <aside class="painel citacao">
+      <img class="pixel" src="img/sinale.png" alt="">
+      <blockquote>O sistema é que tem que entender a pessoa, do jeito que ela se comunica.</blockquote>
+      <p>A regra que eu sigo em todos os meus projetos.</p>
+    </aside>
+  </div>
+  <ul class="principios">
+    <li class="painel" style="--cor:var(--lavanda)"><strong>Sem depender de texto</strong><span>Imagens, animações, vídeos em Libras e voz no lugar de frases.</span></li>
+    <li class="painel" style="--cor:var(--menta)"><strong>Funciona sem internet</strong><span>Porque o sinal nem sempre chega onde o atendimento acontece.</span></li>
+    <li class="painel" style="--cor:var(--girassol)"><strong>Errar não é punido</strong><span>Sem som de erro e sem perder pontos. A pessoa tem vontade de voltar.</span></li>
+    <li class="painel" style="--cor:var(--coral)"><strong>Testado com quem usa</strong><span>Validação com a equipe do CAPS e com pessoas surdas.</span></li>
+  </ul>
+</section>
 
 <section id="projetos">
-<p class="label-secao">Portfólio</p>
-<p class="titulo-secao">Projetos em Destaque</p>
+  <h2>Projetos</h2>
+  <p class="intro">Três apps que nasceram de situações reais do CAPS. Todos funcionam no celular, sem internet.</p>
 
-<div class="projetos-grid">
-    <div class="card-projeto">
-        <div class="card-topo">
-        <span class="projeto-tag">TCC · IFMT · Saúde Mental</span>
-        <h2>ComunicaFácil</h2>
-        <p>Solução de tecnologia assistiva focada no acolhimento de pacientes surdos com privação linguística no ambiente de cuidado psicossocial.</p>
-        </div>
-        <div class="card-corpo">
-        <p class="card-desc">
-            Nascido da vivência real no SUS, o sistema resolve a lacuna de comunicação clínica. Permite ao paciente indicar sintomas, gatilhos e intensidade do sofrimento através de uma interface visual, gerando de forma automatizada relatórios padronizados (SOAP) para a equipe de saúde.
-        </p>
-        <div class="features">
-            <div class="feature">
-            <div class="f-n">Arquitetura</div>
-            <div class="f-d">Foco no processamento de dados clínicos</div>
-            </div>
-            <div class="feature">
-            <div class="f-n">Zero Texto</div>
-            <div class="f-d">Acessibilidade cognitiva e visual</div>
-            </div>
-            <div class="feature">
-            <div class="f-n">Segurança</div>
-            <div class="f-d">Conformidade com a LGPD (Stateless)</div>
-            </div>
-            <div class="feature">
-            <div class="f-n">Automação</div>
-            <div class="f-d">Geração automática de prontuário SOAP</div>
-            </div>
-        </div>
-        <div class="stack">
-            <span class="stack-tag">Flutter</span>
-            <span class="stack-tag">Integração de APIs</span>
-            <span class="stack-tag">Lottie</span>
-            <span class="stack-tag">Acessibilidade (WCAG)</span>
-        </div>
-        </div>
-        <div class="card-rodape">
-        <a class="btn-mini" href="https://github.com/afloreto" target="_blank">Ver no GitHub</a>
-        </div>
+  <article class="projeto painel cf">
+    <div class="cf-topo">
+      <div>
+        <header>
+          <img class="pixel" src="img/comunicafacil.png" alt="">
+          <div>
+            <h3>ComunicaFácil</h3>
+            <span class="selo">TCC no IFMT, em validação no CAPS</span>
+          </div>
+        </header>
+        <div class="origem"><strong>Como surgiu</strong><p>No acolhimento do CAPS, alguns pacientes surdos chegam em crise sem saber Libras nem ler. A equipe não consegue entender o que eles sentem, e eles não conseguem explicar. Eu quis dar a essas pessoas um jeito de contar.</p></div>
+        <p>App Android para acolher pacientes surdos que não sabem Libras nem leem português. O paciente conta o que está sentindo só com toques e animações, e a equipe recebe um relatório pronto para o prontuário.</p>
+      </div>
+      <div>
+        <ul class="faz">
+          <li>Mapa do corpo para mostrar onde dói.</li>
+          <li>28 animações no lugar de palavras.</li>
+          <li>Relatório no formato SOAP, com classificação de risco.</li>
+          <li>Não guarda nada no aparelho: a sessão é apagada no fim.</li>
+        </ul>
+        <div class="stack"><span>Flutter</span><span>Riverpod</span><span>go_router</span><span>Lottie</span></div>
+      </div>
     </div>
+    <ol class="fluxo">
+      <li><div class="telefone"><img src="img/cf_gatilhos.png" alt="Tela de gatilhos do ComunicaFácil, com cartões ilustrados de situações como briga, luto e falta de remédio" loading="lazy"></div><span>O paciente escolhe o que aconteceu antes da crise.</span></li>
+      <li><div class="telefone"><img src="img/cf_termometro.png" alt="Tela do termômetro emocional, com uma escala de rostos do tranquilo ao desesperado" loading="lazy"></div><span>Mostra, numa escala de rostos, o quanto está sofrendo.</span></li>
+      <li><div class="telefone"><img src="img/cf_relatorio.png" alt="Tela do resultado da triagem, com classificação de risco e tempo de cada etapa" loading="lazy"></div><span>A equipe recebe o resultado com a classificação de risco.</span></li>
+    </ol>
+  </article>
 
-    <div class="card-projeto">
-        <div class="card-topo alt">
-        <span class="projeto-tag alt">Desenvolvimento Web · Gestão</span>
-        <h2>Acadêmico WEB</h2>
-        <p>Sistema digital desenvolvido para gestão e organização de fluxos institucionais.</p>
+  <div class="dupla">
+    <article class="projeto painel sinale">
+      <header>
+        <img class="pixel" src="img/sinale.png" alt="">
+        <div>
+          <h3>Sinalê</h3>
+          <span class="selo">Criado junto com a minha mãe</span>
         </div>
-        <div class="card-corpo">
-        <p class="card-desc">
-            Projeto acadêmico focado na construção de um sistema de gestão robusto, aplicando os conceitos fundamentais do padrão MVC. O objetivo principal foi criar uma arquitetura escalável no back-end, garantindo a integridade dos dados e uma comunicação fluida com as interfaces front-end estruturadas com HTML e CSS.
-        </p>
-        <div class="stack">
-            <span class="stack-tag">C#</span>
-            <span class="stack-tag">ASP.NET MVC</span>
-            <span class="stack-tag">Banco de Dados</span>
-            <span class="stack-tag">HTML & CSS</span>
+      </header>
+      <div class="telefone"><img src="img/sinale_inicio.png" alt="Tela inicial do Sinalê com a palavra do dia e os botões das atividades" loading="lazy"></div>
+      <div class="origem"><strong>Como surgiu</strong><p>Minha mãe é surda e nunca pôde ir à escola. Ela queria fazer sozinha coisas simples, como pegar o ônibus certo e conferir o troco. Fiz o Sinalê junto com ela, começando pela língua que ela já usa: a Libras.</p></div>
+        <p>Ensina adultos surdos que não foram à escola a ler palavras do dia a dia e a lidar com dinheiro, partindo da Libras. Não usa som e não exige leitura.</p>
+      <ul class="faz">
+        <li>106 palavras com foto, vídeo do sinal e soletração.</li>
+        <li>Placas iguais às da rua, como SAÍDA e PERIGO.</li>
+        <li>Troco e mercado com o preço em pilhas de moedas.</li>
+        <li>A família ou o CAPS grava os sinais do jeito da pessoa.</li>
+      </ul>
+      <div class="stack"><span>Flutter</span><span>Vídeos em Libras</span><span>Offline</span></div>
+    </article>
+
+    <article class="projeto painel bupetina">
+      <header>
+        <img class="pixel" src="img/bupetina.png" alt="">
+        <div>
+          <h3>Lendo com Bup e Tina</h3>
+          <span class="selo">Alfabetização afetiva no CAPS</span>
         </div>
-        </div>
-        <div class="card-rodape">
-        <a class="btn-mini" href="https://github.com/afloreto" target="_blank">Ver no GitHub</a>
-        </div>
-    </div>
-</div>
+      </header>
+      <div class="mascotes"><img class="pixel" src="img/bup.png" alt="Bup, cachorrinho caramelo"><img class="pixel" src="img/tina.png" alt="Tina, cachorrinha marrom de laço"></div>
+      <div class="origem"><strong>Como surgiu</strong><p>Muitos usuários do CAPS não sabem ler, e isso pesa no dia a dia, até na hora de tomar o remédio certo. Eu quis um jeito de aprender que fosse leve e carinhoso, sem medo de errar. Assim nasceram o Bup e a Tina.</p></div>
+        <p>Para adultos que estão aprendendo a ler. O Bup e a Tina acompanham cada atividade e comemoram cada acerto.</p>
+      <ul class="faz">
+        <li>Letras e sílabas com voz, que funciona sem internet.</li>
+        <li>Jogos de palavras, contas simples e relógio.</li>
+        <li>Notas de dinheiro e placas do dia a dia.</li>
+        <li>Lista dos remédios e diário de sintomas.</li>
+      </ul>
+      <div class="stack"><span>HTML5</span><span>JavaScript</span><span>Android</span></div>
+    </article>
+  </div>
 </section>
 
-<div class="divisor"></div>
-
-<section id="skills">
-<p class="label-secao">Habilidades</p>
-<p class="titulo-secao">O que eu sei fazer</p>
-<div class="skills-grid">
-    <div class="skill-card">
-    <h3>Back-end & Banco de Dados</h3>
-    <div class="pills">
-        <span class="pill roxo">Java</span>
-        <span class="pill roxo">Spring Boot</span>
-        <span class="pill roxo">C#</span>
-        <span class="pill roxo">ASP.NET</span>
-        <span class="pill">SQL</span>
-        <span class="pill">Python</span>
-        <span class="pill">APIs REST</span>
-    </div>
-    </div>
-    <div class="skill-card">
-    <h3>Acessibilidade & Inclusão</h3>
-    <div class="pills">
-        <span class="pill roxo">Libras - fluente</span>
-        <span class="pill">Design Inclusivo</span>
-        <span class="pill">Tecnologia Assistiva</span>
-        <span class="pill">WCAG 2.1</span>
-    </div>
-    </div>
-    <div class="skill-card">
-    <h3>Front-end & Mobile</h3>
-    <div class="pills">
-        <span class="pill">Flutter</span>
-        <span class="pill">HTML & CSS</span>
-        <span class="pill">Javascript</span>
-        <span class="pill">React</span>
-    </div>
-    </div>
-    <div class="skill-card">
-    <h3>Ferramentas & Deploy</h3>
-    <div class="pills">
-        <span class="pill">Git & GitHub</span>
-        <span class="pill">Docker</span>
-        <span class="pill">AWS</span>
-        <span class="pill">Google Cloud</span>
-        <span class="pill">Figma</span>
-    </div>
-    </div>
-</div>
+<section id="time">
+  <h2>O que eu levo para um time</h2>
+  <p class="intro">Além do código, a experiência de tirar um projeto do papel junto com quem vai usar.</p>
+  <ul class="time">
+    <li style="--cor:var(--lavanda)"><div><strong>Back-end bem organizado</strong><span>Java com Spring Boot e C# com .NET, com código fácil de ler e de manter.</span></div></li>
+    <li style="--cor:var(--menta)"><div><strong>Projeto do começo ao fim</strong><span>Requisitos, diagramas, protótipo, testes e documentação, como fiz no ComunicaFácil.</span></div></li>
+    <li style="--cor:var(--girassol)"><div><strong>Validação com usuários reais</strong><span>Protocolo de teste, termos de consentimento, índice de validade de conteúdo e escala SUS.</span></div></li>
+    <li style="--cor:var(--coral)"><div><strong>Olhar de quem está na ponta</strong><span>Trabalho no SUS e entendo a rotina de quem atende e de quem é atendido.</span></div></li>
+    <li style="--cor:var(--lavanda)"><div><strong>Acessibilidade desde o início</strong><span>Libras, design para quem não lê e apps que funcionam sem internet.</span></div></li>
+    <li style="--cor:var(--menta)"><div><strong>Automação</strong><span>Scripts em Python que geram documentos e planilhas e tiram trabalho repetitivo das equipes.</span></div></li>
+  </ul>
 </section>
 
-<div class="divisor"></div>
+<section id="habilidades">
+  <h2>Habilidades</h2>
+  <p class="intro">Meu inventário, separado por área.</p>
 
-<section>
-<p class="label-secao">Por que eu</p>
-<p class="titulo-secao">Diferenciais</p>
-<div class="dif-grid">
-    <div class="dif">
-    <span class="dif-num">01</span>
-    <p><strong>Foco em Back-end e Inclusão:</strong> Capacidade de construir sistemas robustos e seguros (Java, Spring, C#) pensados desde a base arquitetural para a acessibilidade digital.</p>
-    </div>
-    <div class="dif">
-    <span class="dif-num">02</span>
-    <p><strong>Vivência Clínica e Setor Público:</strong> Profissional do CAPS, o que me permite entender a regra de negócio da saúde e validar soluções tecnológicas diretamente com os usuários finais em ambiente real.</p>
-    </div>
-    <div class="dif">
-    <span class="dif-num">03</span>
-    <p><strong>Comunicação e Fluência em Libras:</strong> Habilidade extremamente rara em profissionais de TI, agregando imenso valor no desenvolvimento de produtos que precisam alcançar a comunidade surda.</p>
-    </div>
-    <div class="dif">
-    <span class="dif-num">04</span>
-    <p><strong>Automação e Gestão de Fluxos:</strong> Aplico a tecnologia para resolver gargalos reais, utilizando scripts em Python e ferramentas digitais para automatizar e organizar documentações institucionais, atas (RAPS) e fluxos administrativos no setor público.</p>
-    </div>
-</div>
+  <h3 class="grupo">Back-end e dados</h3>
+  <div class="inventario">
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=java" alt="">Java</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=spring" alt="">Spring Boot</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=cs" alt="">C#</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=dotnet" alt="">ASP.NET</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=mysql" alt="">SQL</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=python" alt="">Python</div>
+  </div>
+
+  <h3 class="grupo">Mobile e web</h3>
+  <div class="inventario">
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=flutter" alt="">Flutter</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=dart" alt="">Dart</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=html" alt="">HTML</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=css" alt="">CSS</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=js" alt="">JavaScript</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=react" alt="">React</div>
+  </div>
+
+  <h3 class="grupo">Ferramentas</h3>
+  <div class="inventario">
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=git" alt="">Git</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=github" alt="">GitHub</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=docker" alt="">Docker</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=aws" alt="">AWS</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=gcp" alt="">Google Cloud</div>
+    <div class="slot painel"><img src="https://skillicons.dev/icons?i=figma" alt="">Figma</div>
+  </div>
+
+  <h3 class="grupo">Acessibilidade</h3>
+  <div class="inventario">
+    <div class="slot painel especial"><img class="pixel" src="img/sinale.png" alt="">Libras fluente</div>
+    <div class="slot painel especial"><img class="pixel" src="img/comunicafacil.png" alt="">Design para quem não lê</div>
+    <div class="slot painel especial"><img class="pixel" src="img/bupetina.png" alt="">Alfabetização com apps</div>
+  </div>
 </section>
-
-<div class="divisor"></div>
 
 <section id="contato">
-<p class="label-secao">Vamos conversar</p>
-<p class="titulo-secao">Contato</p>
-<div class="contato-grid">
-    <a class="contato-card" href="mailto:ss.emis64@gmail.com">
-    <div class="ico">✉</div>
+  <h2>Contato</h2>
+  <div class="dialogo painel">
+    <div class="retrato"><img class="pixel" src="img/tina.png" alt="Tina"></div>
     <div>
-        <div class="c-label">E-mail</div>
-        <div class="c-val">ss.emis64@gmail.com</div>
+      <p class="quem">Tina</p>
+      <p>Obrigada pela visita! A Siene está aberta a estágio, emprego e projetos, principalmente os que envolvem acessibilidade e saúde. Escolha por onde falar com ela:</p>
+      <ul class="menu">
+        <li><a href="mailto:ss.emis64@gmail.com">E-mail <small>ss.emis64@gmail.com</small></a></li>
+        <li><a href="https://linkedin.com/in/sienesantos">LinkedIn <small>sienesantos</small></a></li>
+        <li><a href="https://github.com/afloreto">GitHub <small>afloreto</small></a></li>
+      </ul>
     </div>
-    </a>
-    <a class="contato-card" href="https://linkedin.com/in/sienesantos" target="_blank">
-    <div class="ico">in</div>
-    <div>
-        <div class="c-label">LinkedIn</div>
-        <div class="c-val">sienesantos</div>
-    </div>
-    </a>
-    <a class="contato-card" href="https://github.com/afloreto" target="_blank">
-    <div class="ico">GH</div>
-    <div>
-        <div class="c-label">GitHub</div>
-        <div class="c-val">afloreto</div>
-    </div>
-    </a>
-    <div class="contato-card">
-    <div class="ico">📍</div>
-    <div>
-        <div class="c-label">Localização</div>
-        <div class="c-val">Campo Verde - MT</div>
-    </div>
-    </div>
-</div>
+  </div>
 </section>
+</main>
 
 <footer>
-Siene dos Santos Rosa &nbsp;·&nbsp; Campo Verde, MT &nbsp;·&nbsp; 2026
+  <span>Siene dos Santos Rosa</span>
+  <span>Campo Verde (MT), 2026</span>
 </footer>
-
 </body>
 </html>
