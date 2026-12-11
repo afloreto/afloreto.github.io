@@ -100,6 +100,29 @@ a{color:inherit}
   @keyframes sobe{0%{opacity:0;transform:translateY(0)}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-104px)}}
 }
 
+
+/* mascotes animados */
+.pet{position:relative;display:block;border:0;background:none;padding:0;margin:0;cursor:pointer;line-height:0}
+.pet img{display:block;width:100%}
+.pet .q2,.pet .q3{position:absolute;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none}
+.pet .q2{width:100%;opacity:0}
+.pet .q3{opacity:0}
+.pet.bup .q3{width:111%}
+.pet.tina .q3{width:109%}
+.cena > .pet{position:absolute}
+.pet:hover .q1,.pet:hover .q2,.pet.festa .q1,.pet.festa .q2{visibility:hidden}
+.pet:hover .q3,.pet.festa .q3{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .pet{animation:respira 1.1s steps(1) infinite}
+  .pet.tina{animation-delay:-.55s}
+  .pet .q2{animation:pisca 3.4s steps(1) infinite}
+  .pet.tina .q2{animation-delay:-1.6s}
+  .pet.festa{animation:pula .45s steps(2) 3}
+  @keyframes respira{0%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+  @keyframes pisca{0%{opacity:0}80%{opacity:1}94%{opacity:0}}
+  @keyframes pula{0%{transform:translateY(0)}50%{transform:translateY(-16%)}100%{transform:translateY(0)}}
+}
+
 /* ficha de personagem */
 .ficha{max-width:1140px;margin:24px auto 0;padding:0 24px}
 .ficha dl{display:grid;grid-template-columns:repeat(5,1fr);--sombra:var(--menta)}
@@ -157,7 +180,7 @@ h2{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:clamp(2.1rem,
 .bupetina{--cor:#FFE0A6;--sombra:var(--girassol)}
 .mascotes{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:8px 0 22px;padding:16px 0 10px;
   background:linear-gradient(to bottom,#FFF3DC 0 74%,var(--menta) 74% 80%,#33A786 80%)}
-.mascotes img{width:30%}
+.mascotes .pet{width:30%}
 
 .origem{margin:0 0 22px;padding:14px 18px;background:var(--fundo);box-shadow:-6px 0 0 0 var(--cor);max-width:38em}
 .origem strong{display:block;font-family:'Pixelify Sans',monospace;font-size:1.05rem;font-weight:600;color:var(--lavanda-escura);margin-bottom:2px}
@@ -181,7 +204,7 @@ h2{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:clamp(2.1rem,
 /* contato */
 .dialogo{display:grid;grid-template-columns:auto 1fr;gap:30px;padding:30px 34px;align-items:start;--sombra:var(--coral)}
 .retrato{width:124px;padding:12px;background:#FFF3DC;box-shadow:0 0 0 4px var(--tinta)}
-.retrato img{width:100%;display:block}
+.retrato .pet{width:100%}
 .quem{font-family:'Pixelify Sans',monospace;color:var(--lavanda-escura);font-size:1.25rem;margin-bottom:6px}
 .dialogo p{max-width:38em;margin-bottom:18px}
 .menu{list-style:none;font-family:'Pixelify Sans',monospace;font-size:1.3rem}
@@ -243,8 +266,8 @@ footer{max-width:1140px;margin:0 auto;padding:72px 24px 48px;color:var(--tinta-s
       <img class="pixel sol" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFB84D' d='M4 0h3v1h2v1h1v2h1v2H0V4h1V2h1V1h2z'/%3E%3Cpath fill='%23FFE3A3' d='M4 1h2v1H4zM3 2h1v1H3z'/%3E%3C/svg%3E" alt="">
       <p class="balao">Oi! Somos o Bup e a Tina, os mascotes do CAPS de Campo Verde.</p>
       <img class="pixel coracao" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23FF908D' d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z'/%3E%3C/svg%3E" alt="">
-      <img class="pixel bup" src="img/bup.png" alt="">
-      <img class="pixel tina" src="img/tina.png" alt="">
+      <button class="pet bup" type="button" aria-label="Bup. Toque para ele comemorar"><img class="pixel q1" src="img/bup_1.png" alt=""><img class="pixel q2" src="img/bup_2.png" alt=""><img class="pixel q3" src="img/bup_3.png" alt=""></button>
+      <button class="pet tina" type="button" aria-label="Tina. Toque para ela comemorar"><img class="pixel q1" src="img/tina_1.png" alt=""><img class="pixel q2" src="img/tina_2.png" alt=""><img class="pixel q3" src="img/tina_3.png" alt=""></button>
       <img class="pixel flor" style="left:5%" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFB84D' d='M2 0h3v1h1v1h1v3H6v1H5v1H2V6H1V5H0V2h1V1h1z'/%3E%3Cpath fill='%237A4A2A' d='M2 2h3v3H2z'/%3E%3Cpath fill='%231F8A6B' d='M3 7h1v5H3zM4 9h2v1H4zM1 10h2v1H1z'/%3E%3C/svg%3E" alt="">
       <img class="pixel flor" style="left:13%;width:34px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFB84D' d='M2 0h3v1h1v1h1v3H6v1H5v1H2V6H1V5H0V2h1V1h1z'/%3E%3Cpath fill='%237A4A2A' d='M2 2h3v3H2z'/%3E%3Cpath fill='%231F8A6B' d='M3 7h1v5H3zM4 9h2v1H4zM1 10h2v1H1z'/%3E%3C/svg%3E" alt="">
       <img class="pixel flor" style="left:84%" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFB84D' d='M2 0h3v1h1v1h1v3H6v1H5v1H2V6H1V5H0V2h1V1h1z'/%3E%3Cpath fill='%237A4A2A' d='M2 2h3v3H2z'/%3E%3Cpath fill='%231F8A6B' d='M3 7h1v5H3zM4 9h2v1H4zM1 10h2v1H1z'/%3E%3C/svg%3E" alt="">
@@ -348,7 +371,7 @@ footer{max-width:1140px;margin:0 auto;padding:72px 24px 48px;color:var(--tinta-s
           <span class="selo">Alfabetização afetiva no CAPS</span>
         </div>
       </header>
-      <div class="mascotes"><img class="pixel" src="img/bup.png" alt="Bup, cachorrinho caramelo"><img class="pixel" src="img/tina.png" alt="Tina, cachorrinha marrom de laço"></div>
+      <div class="mascotes"><button class="pet bup" type="button" aria-label="Bup, cachorrinho caramelo. Toque para ele comemorar"><img class="pixel q1" src="img/bup_1.png" alt=""><img class="pixel q2" src="img/bup_2.png" alt=""><img class="pixel q3" src="img/bup_3.png" alt=""></button><button class="pet tina" type="button" aria-label="Tina, cachorrinha marrom de laço. Toque para ela comemorar"><img class="pixel q1" src="img/tina_1.png" alt=""><img class="pixel q2" src="img/tina_2.png" alt=""><img class="pixel q3" src="img/tina_3.png" alt=""></button></div>
       <div class="origem"><strong>Como surgiu</strong><p>Muitos usuários do CAPS não sabem ler, e isso pesa no dia a dia, até na hora de tomar o remédio certo. Eu quis um jeito de aprender que fosse leve e carinhoso, sem medo de errar. Assim nasceram o Bup e a Tina.</p></div>
         <p>Para adultos que estão aprendendo a ler. O Bup e a Tina, mascotes do CAPS de Campo Verde, acompanham cada atividade e comemoram cada acerto.</p>
       <ul class="faz">
@@ -420,7 +443,7 @@ footer{max-width:1140px;margin:0 auto;padding:72px 24px 48px;color:var(--tinta-s
 <section id="contato">
   <h2>Contato</h2>
   <div class="dialogo painel">
-    <div class="retrato"><img class="pixel" src="img/tina.png" alt="Tina"></div>
+    <div class="retrato"><button class="pet tina" type="button" aria-label="Tina. Toque para ela comemorar"><img class="pixel q1" src="img/tina_1.png" alt=""><img class="pixel q2" src="img/tina_2.png" alt=""><img class="pixel q3" src="img/tina_3.png" alt=""></button></div>
     <div>
       <p class="quem">Tina</p>
       <p>Obrigada pela visita! A Siene está aberta a estágio, emprego e projetos, principalmente os que envolvem acessibilidade e saúde. Escolha por onde falar com ela:</p>
@@ -438,5 +461,15 @@ footer{max-width:1140px;margin:0 auto;padding:72px 24px 48px;color:var(--tinta-s
   <span>Siene dos Santos Rosa</span>
   <span>Campo Verde (MT), 2026</span>
 </footer>
+<script>
+document.querySelectorAll('.pet').forEach(function (pet) {
+  pet.addEventListener('click', function () {
+    pet.classList.remove('festa'); void pet.offsetWidth; pet.classList.add('festa');
+    clearTimeout(pet._fim); pet._fim = setTimeout(function () { pet.classList.remove('festa'); }, 1400);
+    var cena = pet.closest('.cena'), coracao = cena && cena.querySelector('.coracao');
+    if (coracao) { coracao.style.animation = 'none'; void coracao.offsetWidth; coracao.style.animation = ''; }
+  });
+});
+</script>
 </body>
 </html>
